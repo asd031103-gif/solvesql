@@ -11,10 +11,10 @@
 ## 📝 풀이 목록
 
 <!-- SOLVED:START -->
-
-**총 1문제** · Lv.1: 1
+**총 2문제** · Lv.1: 2
 
 | # | 문제 | 난이도 | DB | 풀이 |
 |---|---|---|---|---|
 | 1 | [모든 데이터 조회하기](https://solvesql.com/problems/select-all/) | Lv.1 | MySQL | [select-all.sql](level1/select-all.sql) |
+| 2 | [특정 컬럼만 조회하기](https://solvesql.com/problems/select-column/) | Lv.1 | MySQL | [select-column.sql](level1/select-column.sql) |
 <!-- SOLVED:END -->
