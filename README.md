@@ -1,6 +1,6 @@
 # 🗄️ solvesql 풀이 기록
 
-[![solvesql](https://img.shields.io/badge/solvesql-SQL_문제풀이-4B32C3?style=flat&logo=postgresql&logoColor=white)](https://solvesql.com/)
+[![solvesql](https://img.shields.io/badge/solvesql-SQL_문제풀이-E38C00?style=flat&logo=postgresql&logoColor=white)](https://solvesql.com/)
 ![auto commit](https://img.shields.io/badge/자동_커밋-ON-2da44e?style=flat)
 
 [solvesql](https://solvesql.com/)에서 푼 SQL 문제의 **내 풀이 쿼리**를 모아 둔 저장소입니다.
