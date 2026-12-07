@@ -34,7 +34,7 @@ def esc(s): return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&g
 def t(x, y, s, col, w=400, sz=12, an='start', f=MONO): return f'<text x="{x}" y="{y}" fill="{col}" style="font:{w} {sz}px {f}" text-anchor="{an}">{esc(s)}</text>'
 def r(x, y, w, h, col, rx=0, ex=''): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{col}"{ex}/>'
 def blocks(x, y, lv, n): return ''.join(r(x + i * 9.5, y, 7, 7, LV[lv], 1.8) for i in range(min(n, 12)))
-def curve(x1, y1, x2, y2): mx = (x1 + x2) / 2; return f'M{x1} {y1}C{mx} {y1} {mx} {y2} {x2} {y2}'
+def curve(x1, y1, x2, y2): mx = (x1 + x2) / 2; return f"M{x1} {y1}H{mx}V{y2}H{x2}"  # 꺾인 직선 (픽셀 느낌)
 def flowdot(path, dur): return f'<circle r="3" fill="{N3}"><animateMotion dur="{dur}s" repeatCount="indefinite" path="{path}"/></circle>'
 def table(x, y, w, name, rows, accent, meta=''):
     # 줄마다 같은 칸에 맞춤: (키 칩) 이름 ........ 오른쪽 값
