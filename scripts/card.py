@@ -59,7 +59,7 @@ p1 = curve(260, 151, 350, 104); p2 = curve(610, 104, 690, 104)
 body += f'<path d="{p1}" fill="none" stroke="{N2}" stroke-width="1.5"/><path d="{p2}" fill="none" stroke="{N1}" stroke-width="1.5" stroke-dasharray="3 4"/>'
 body += flowdot(p1, 2.4) + flowdot(p2, 1.6)
 body += f'<path d="M262 145l8 6l-8 6M272 145v12" stroke="{N2}" stroke-width="1.5" fill="none"/><path d="M342 98v12M346 98v12" stroke="{N2}" stroke-width="1.5"/>'
-body += r(694, 138, 8, 8, GRN, 4, ' class="blink"') + t(708, 146, 'auto-synced', '#8b949e', 400, 11)
+body += r(694, 138, 8, 8, GRN, 4) + t(708, 146, 'auto-synced', '#8b949e', 400, 11)
 # ── 눈 (푸터와 같은 눈송이·쌓인 눈, 불규칙하게) ──
 import random as _rnd
 SNOW = ('#f2f8ff', '#dcecff', '#a9cdf0')
@@ -78,7 +78,7 @@ def snow_flakes(W, H, n, seed):
         o += (f'<rect x="{x:.0f}" y="-8" width="{s}" height="{s}" rx="1.5" fill="{SNOW[i % 2]}" stroke="{SNOW[2]}" stroke-width=".9">'
               f'<animateTransform attributeName="transform" type="translate" values="0 0;{r.uniform(-20, 20):.0f} {H + 12}" dur="{dur:.1f}s" begin="{dl:.1f}s" repeatCount="indefinite"/></rect>')
     return o
-body += ''.join(snow_caps(X0 + 4, X0 + Wd - 4, 50, X0) for X0, Wd in ((40, 220), (350, 260), (690, 140))) + snow_flakes(854, 206, 8, 5)
+body += ''.join(snow_caps(X0 + 4, X0 + Wd - 4, 50, X0) for X0, Wd in ((40, 220), (350, 260), (690, 140)))
 
 svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="854" height="206" viewBox="0 0 854 206"><style>'
        '.blink{animation:bk 1.4s ease-in-out infinite}@keyframes bk{0%,100%{opacity:.3}50%{opacity:1}}</style>' + body + '</svg>')
