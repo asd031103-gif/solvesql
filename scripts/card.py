@@ -8,8 +8,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'sql.svg')
 TODAY = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
 
-O1, O2, O3, O4, O5, O6 = '#ffd08a', '#ffab2e', '#ff8c00', '#e06a00', '#a84a00', '#5c2a00'  # 형광 주황
-LV = {1: O2, 2: O3, 3: O4, 4: O5, 5: O6}
+N1, N2, N3, N4 = '#ffb347', '#ff9a1f', '#ff7a00', '#e85d00'  # 형광 주황
+LV = {1: N1, 2: N2, 3: N3, 4: N4, 5: '#b84500'}
+GRN = '#2fe37a'
 GRAY, DARK = '#8b949e', '#57606a'
 MONO = "ui-monospace,Consolas,monospace"
 
@@ -27,56 +28,36 @@ if cur not in days: cur -= dt.timedelta(days=1)
 while cur in days: streak += 1; cur -= dt.timedelta(days=1)
 today_n = sum(1 for _, d in solved if d == TODAY)
 
-# ── 그리기 ──
-el = []
+# ── 그리기 (미니멀 라이트: 얇은 테두리, 곡선 관계선 위로 점이 흐름) ──
+SANS = "'Segoe UI','Malgun Gothic',-apple-system,sans-serif"
 def esc(s): return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
-def R(x, y, w, col, rx=0.6, h=None, cls=''):
-    el.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h or w}" rx="{rx}" fill="{col}"' + (f' class="{cls}"' if cls else '') + '/>')
-def T(x, y, s, col='#24292f', w='400', sz=12, a='start'):
-    el.append(f'<text x="{x}" y="{y}" fill="{col}" style="font:{w} {sz}px {MONO}" text-anchor="{a}">{esc(s)}</text>')
-def P(d, col, sw=2, dash='', cls=''):
-    el.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{sw}"' + (f' stroke-dasharray="{dash}"' if dash else '') + (f' class="{cls}"' if cls else '') + '/>')
-
-def icon(x, y):  # 픽셀 테이블 아이콘
-    for i in range(3):
-        for j in range(3): R(x + i * 4, y + j * 4, 3, '#fff', 0.3)
-def pk(x, y):  # 픽셀 열쇠
-    for px, py in [(0,0),(1,0),(0,1),(1,1),(2,1),(3,1),(4,1),(4,2)]: R(round(x + px * 2.2, 1), round(y + py * 2.2, 1), 2, '#d4a017', 0.2)
-def fk(x, y):
-    for px, py in [(0,1),(1,1),(2,1),(3,1),(2,0),(2,2)]: R(round(x + px * 2.2, 1), round(y + py * 2.2, 1), 2, GRAY, 0.2)
-
-def table(x, y, w, name, rows, head):
-    h = 26 + len(rows) * 20
-    R(x + 4, y + 4, w, '#00000014', 4, h); R(x, y, w, '#fff', 4, h)
-    el.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="none" stroke="{O4}" stroke-width="2"/>')
-    R(x, y, w, head, 4, 24); R(x, y + 14, w, head, 0, 10); icon(x + 8, y + 6)
-    T(x + 26, y + 16, name, '#fff', '700')
+def t(x, y, s, col, w=400, sz=12, an='start', f=MONO): return f'<text x="{x}" y="{y}" fill="{col}" style="font:{w} {sz}px {f}" text-anchor="{an}">{esc(s)}</text>'
+def r(x, y, w, h, col, rx=0, ex=''): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{col}"{ex}/>'
+def blocks(x, y, lv, n): return ''.join(r(x + i * 9.5, y, 7, 7, LV[lv], 1.8) for i in range(min(n, 12)))
+def curve(x1, y1, x2, y2): mx = (x1 + x2) / 2; return f'M{x1} {y1}C{mx} {y1} {mx} {y2} {x2} {y2}'
+def flowdot(path, dur): return f'<circle r="3" fill="{N3}"><animateMotion dur="{dur}s" repeatCount="indefinite" path="{path}"/></circle>'
+def table(x, y, w, name, rows, accent):
+    h = 34 + len(rows) * 22
+    s = r(x, y, w, h, '#fff', 10, ' stroke="#f2dcc2" stroke-width="1"') + r(x, y, w, 3, accent, 1.5)
+    s += f'<circle cx="{x + 16}" cy="{y + 20}" r="4" fill="{accent}"/>' + t(x + 28, y + 24, name, '#1f2328', 700, 13, f=SANS)
+    s += f'<path d="M{x} {y + 32}H{x + w}" stroke="#f6e8d8"/>'
     for k, (kind, a, b, lv) in enumerate(rows):
-        yy = y + 26 + k * 20
-        if k: P(f'M{x + 1} {yy}H{x + w - 1}', '#f0e2cf', 1)
-        if kind == 'PK': pk(x + 8, yy + 7)
-        if kind == 'FK': fk(x + 8, yy + 7)
-        T(x + 24, yy + 14, a); T(x + w - 10, yy + 14, b, GRAY, '400', 11, 'end')
-        if lv:
-            for i in range(min(by[lv], 15)): R(x + 84 + i * 8, yy + 6, 7, LV[lv], 1)
-
-el.append(f'<text x="28" y="30" class="q">-- schema: solvesql_yubin</text>')
-T(826, 30, f'{total} rows · {streak}d streak', O4, '600', 11, 'end')
-table(40, 52, 230, 'solved', [('PK','id','INT',0),('','title','VARCHAR',0),('FK','level_id','INT',0),('','query','TEXT',0),('','solved_at','DATE',0)], O3)
-table(360, 52, 250, 'levels', [('PK' if k == 1 else '', f'Lv.{k}', str(by[k]), k) for k in range(1, 6)], O4)
-table(680, 52, 150, 'today', [('', 'solved', f'+{today_n}', 0), ('', 'streak', f'{streak}d', 0)], O2)
-
-# 관계선: solved(N) ─< >─|| levels(1), 위로 데이터가 흐르는 점선 애니메이션
-P('M270 138H315V100H360', O4); P('M270 130L280 138L270 146M282 130V146', O4); P('M350 92V108M354 92V108', O4)
-P('M270 138H315V100H360', '#fff', 2, '3 12', 'flow')
-P('M610 90H680', O2, 2, '4 3'); P('M610 90H680', O4, 2, '2 13', 'flow')
-# 초록 동기화 표시등
-R(692, 128, 8, '#3fb950', 4, cls='blink'); T(706, 136, 'auto-synced', GRAY, '400', 11)
-
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="854" height="196" viewBox="0 0 854 196"><style>
-.q{{font:700 15px {MONO};fill:{O3}}}
-.flow{{animation:fl 1.2s linear infinite}}@keyframes fl{{to{{stroke-dashoffset:-15}}}}
-.blink{{animation:bk 1.4s ease-in-out infinite}}@keyframes bk{{0%,100%{{opacity:.25}}50%{{opacity:1}}}}
-</style>{''.join(el)}</svg>'''
+        yy = y + 32 + k * 22
+        if kind: s += r(x + 14, yy + 6, 20, 14, '#fff3e3' if kind == 'PK' else '#f1f3f5', 4) + t(x + 24, yy + 16.5, kind, N4 if kind == 'PK' else '#6e7781', 700, 9, 'middle')
+        s += t(x + (42 if kind else 16), yy + 16, a, '#1f2328', 600 if lv else 400, 12)
+        if lv: s += blocks(x + 62, yy + 8, lv, by[lv])
+        s += t(x + w - 14, yy + 16, b, '#a0a8b0', 400, 11, 'end')
+    return s
+body = t(28, 30, '-- schema: solvesql_yubin', N3, 700, 14) + t(826, 30, f'{total} rows · {streak}d streak', '#8b949e', 400, 11, 'end')
+body += table(40, 50, 220, 'solved', [('PK', 'id', 'int', 0), ('', 'title', 'varchar', 0), ('FK', 'level_id', 'int', 0), ('', 'query', 'text', 0), ('', 'solved_at', 'date', 0)], N3)
+body += table(350, 50, 260, 'levels', [('', f'Lv.{k}', str(by[k]), k) for k in range(1, 6)], N4)
+body += table(690, 50, 140, 'today', [('', 'solved', f'+{today_n}', 0), ('', 'streak', f'{streak}d', 0)], N1)
+p1 = curve(260, 151, 350, 104); p2 = curve(610, 104, 690, 104)
+body += f'<path d="{p1}" fill="none" stroke="{N2}" stroke-width="1.5"/><path d="{p2}" fill="none" stroke="{N1}" stroke-width="1.5" stroke-dasharray="3 4"/>'
+body += flowdot(p1, 2.4) + flowdot(p2, 1.6)
+body += f'<path d="M262 145l8 6l-8 6M272 145v12" stroke="{N2}" stroke-width="1.5" fill="none"/><path d="M342 98v12M346 98v12" stroke="{N2}" stroke-width="1.5"/>'
+body += r(694, 138, 8, 8, GRN, 4, ' class="blink"') + t(708, 146, 'auto-synced', '#8b949e', 400, 11)
+svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="854" height="206" viewBox="0 0 854 206"><style>'
+       '.blink{animation:bk 1.4s ease-in-out infinite}@keyframes bk{0%,100%{opacity:.3}50%{opacity:1}}</style>' + body + '</svg>')
 open(OUT, 'w', encoding='utf-8').write(svg)
 print(OUT, total, by, f'streak={streak}', f'today={today_n}')
