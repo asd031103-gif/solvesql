@@ -57,6 +57,25 @@ body += f'<path d="{p1}" fill="none" stroke="{N2}" stroke-width="1.5"/><path d="
 body += flowdot(p1, 2.4) + flowdot(p2, 1.6)
 body += f'<path d="M262 145l8 6l-8 6M272 145v12" stroke="{N2}" stroke-width="1.5" fill="none"/><path d="M342 98v12M346 98v12" stroke="{N2}" stroke-width="1.5"/>'
 body += r(694, 138, 8, 8, GRN, 4, ' class="blink"') + t(708, 146, 'auto-synced', '#8b949e', 400, 11)
+# ── 눈 (푸터와 같은 눈송이·쌓인 눈, 불규칙하게) ──
+import random as _rnd
+SNOW = ('#f2f8ff', '#dcecff', '#a9cdf0')
+def snow_caps(x0, x1, y, seed):
+    r = _rnd.Random(seed); o = ''; x = x0 + r.uniform(0, 6)
+    while x < x1 - 6:
+        w = r.choice([6, 8, 9, 11, 13, 16, 20]); h = r.choice([3.5, 4, 4.5, 5, 5.5]); w = min(w, x1 - x)
+        o += f'<rect x="{x:.1f}" y="{y - h + 1:.1f}" width="{w:.1f}" height="{h}" rx="2" fill="{SNOW[r.randint(0, 1)]}" stroke="{SNOW[2]}" stroke-width=".9"/>'
+        x += w + r.choice([0, 0, 1, 3, 6, 10, 16])
+    return o
+def snow_flakes(W, H, n, seed):
+    r = _rnd.Random(seed); o = ''
+    for i in range(n):
+        x = r.uniform(10, W - 10); s = r.choice([4, 5, 6]); dur = r.uniform(7, 12); dl = -r.uniform(0, dur)
+        o += (f'<rect x="{x:.0f}" y="-8" width="{s}" height="{s}" rx="1.5" fill="{SNOW[i % 2]}" stroke="{SNOW[2]}" stroke-width=".9">'
+              f'<animateTransform attributeName="transform" type="translate" values="0 0;{r.uniform(-20, 20):.0f} {H + 12}" dur="{dur:.1f}s" begin="{dl:.1f}s" repeatCount="indefinite"/></rect>')
+    return o
+body += ''.join(snow_caps(X0 + 4, X0 + Wd - 4, 50, X0) for X0, Wd in ((40, 220), (350, 260), (690, 140))) + snow_flakes(854, 206, 8, 5)
+
 svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="854" height="206" viewBox="0 0 854 206"><style>'
        '.blink{animation:bk 1.4s ease-in-out infinite}@keyframes bk{0%,100%{opacity:.3}50%{opacity:1}}</style>' + body + '</svg>')
 open(OUT, 'w', encoding='utf-8').write(svg)
