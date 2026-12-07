@@ -36,22 +36,25 @@ def r(x, y, w, h, col, rx=0, ex=''): return f'<rect x="{x}" y="{y}" width="{w}" 
 def blocks(x, y, lv, n): return ''.join(r(x + i * 9.5, y, 7, 7, LV[lv], 1.8) for i in range(min(n, 12)))
 def curve(x1, y1, x2, y2): mx = (x1 + x2) / 2; return f'M{x1} {y1}C{mx} {y1} {mx} {y2} {x2} {y2}'
 def flowdot(path, dur): return f'<circle r="3" fill="{N3}"><animateMotion dur="{dur}s" repeatCount="indefinite" path="{path}"/></circle>'
-def table(x, y, w, name, rows, accent):
-    h = 34 + len(rows) * 22
+def table(x, y, w, name, rows, accent, meta=''):
+    # 줄마다 같은 칸에 맞춤: (키 칩) 이름 ........ 오른쪽 값
+    h = 36 + len(rows) * 22
+    keyed = any(kind for kind, *_ in rows)          # PK/FK 칸이 있는 표만 이름을 한 칸 띄움
     s = r(x, y, w, h, '#fff', 10, ' stroke="#f2dcc2" stroke-width="1"') + r(x, y, w, 3, accent, 1.5)
-    s += f'<circle cx="{x + 16}" cy="{y + 20}" r="4" fill="{accent}"/>' + t(x + 28, y + 24, name, '#1f2328', 700, 13, f=SANS)
-    s += f'<path d="M{x} {y + 32}H{x + w}" stroke="#f6e8d8"/>'
+    s += f'<path d="M{x} {y + 34}H{x + w}" stroke="#f6e8d8"/>'
+    s += r(x + 14, y + 12, 10, 10, accent, 3) + t(x + 32, y + 22, name, '#1f2328', 700, 13, f=SANS)
+    if meta: s += t(x + w - 14, y + 22, meta, '#c0b3a3', 400, 10.5, 'end')
     for k, (kind, a, b, lv) in enumerate(rows):
-        yy = y + 32 + k * 22
-        if kind: s += r(x + 14, yy + 6, 20, 14, '#fff3e3' if kind == 'PK' else '#f1f3f5', 4) + t(x + 24, yy + 16.5, kind, N4 if kind == 'PK' else '#6e7781', 700, 9, 'middle')
-        s += t(x + (42 if kind else 16), yy + 16, a, '#1f2328', 600 if lv else 400, 12)
-        if lv: s += blocks(x + 62, yy + 8, lv, by[lv])
-        s += t(x + w - 14, yy + 16, b, '#a0a8b0', 400, 11, 'end')
+        cy = y + 34 + k * 22 + 12
+        if kind: s += r(x + 14, cy - 7, 24, 14, '#fff0dc' if kind == 'PK' else '#f1f3f5', 4) + t(x + 26, cy + 3.5, kind, N4 if kind == 'PK' else '#6e7781', 700, 9, 'middle')
+        s += t(x + (46 if keyed else 16), cy + 4, a, '#8b949e' if lv else '#1f2328', 400, 12)
+        if lv: s += ''.join(r(x + 62 + i * 9.5, cy - 3.5, 7, 7, LV[lv], 1.8) for i in range(min(by[lv], 12)))
+        s += t(x + w - 14, cy + 4, b, '#a0a8b0', 400, 11, 'end')
     return s
 body = t(28, 30, '-- schema: solvesql_yubin', N3, 700, 14) + t(826, 30, f'{total} rows · {streak}d streak', '#8b949e', 400, 11, 'end')
-body += table(40, 50, 220, 'solved', [('PK', 'id', 'int', 0), ('', 'title', 'varchar', 0), ('FK', 'level_id', 'int', 0), ('', 'query', 'text', 0), ('', 'solved_at', 'date', 0)], N3)
-body += table(350, 50, 260, 'levels', [('', f'Lv.{k}', str(by[k]), k) for k in range(1, 6)], N4)
-body += table(690, 50, 140, 'today', [('', 'solved', f'+{today_n}', 0), ('', 'streak', f'{streak}d', 0)], N1)
+body += table(40, 50, 220, 'solved', [('PK', 'id', 'int', 0), ('', 'title', 'varchar', 0), ('FK', 'level_id', 'int', 0), ('', 'query', 'text', 0), ('', 'solved_at', 'date', 0)], N3, '5 cols')
+body += table(350, 50, 260, 'levels', [('', f'Lv.{k}', str(by[k]), k) for k in range(1, 6)], N4, f'{total} solved')
+body += table(690, 50, 140, 'today', [('', 'solved', f'+{today_n}', 0), ('', 'streak', f'{streak}d', 0)], N1, 'live')
 p1 = curve(260, 151, 350, 104); p2 = curve(610, 104, 690, 104)
 body += f'<path d="{p1}" fill="none" stroke="{N2}" stroke-width="1.5"/><path d="{p2}" fill="none" stroke="{N1}" stroke-width="1.5" stroke-dasharray="3 4"/>'
 body += flowdot(p1, 2.4) + flowdot(p2, 1.6)
