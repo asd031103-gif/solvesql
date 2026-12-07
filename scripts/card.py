@@ -42,12 +42,12 @@ def table(x, y, w, name, rows, accent, meta=''):
     keyed = any(kind for kind, *_ in rows)          # PK/FK 칸이 있는 표만 이름을 한 칸 띄움
     s = r(x, y, w, h, '#fff', 10, ' stroke="#f2dcc2" stroke-width="1"') + r(x, y, w, 3, accent, 1.5)
     s += f'<path d="M{x} {y + 34}H{x + w}" stroke="#f6e8d8"/>'
-    s += r(x + 14, y + 12, 10, 10, accent, 3) + t(x + 32, y + 22, name, '#1f2328', 700, 13, f=SANS)
+    s += r(x + 14, y + 12, 10, 10, accent, 3) + t(x + 32, y + 22, name, '#6e6259', 600, 13, f=SANS)
     if meta: s += t(x + w - 14, y + 22, meta, '#c0b3a3', 400, 10.5, 'end')
     for k, (kind, a, b, lv) in enumerate(rows):
         cy = y + 34 + k * 22 + 12
         if kind: s += r(x + 14, cy - 7, 24, 14, '#fff0dc' if kind == 'PK' else '#f1f3f5', 4) + t(x + 26, cy + 3.5, kind, N4 if kind == 'PK' else '#6e7781', 700, 9, 'middle')
-        s += t(x + (46 if keyed else 16), cy + 4, a, '#8b949e' if lv else '#1f2328', 400, 12)
+        s += t(x + (46 if keyed else 16), cy + 4, a, '#1f2328', 400, 12)
         if lv: s += ''.join(r(x + 62 + i * 9.5, cy - 3.5, 7, 7, LV[lv], 1.8) for i in range(min(by[lv], 12)))
         s += t(x + w - 14, cy + 4, b, '#a0a8b0', 400, 11, 'end')
     return s
