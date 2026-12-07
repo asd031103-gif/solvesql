@@ -1,4 +1,4 @@
-# 풀이 수(level*/ 아래 .sql 파일 수) + 오늘 푼 수를 세서 badge.json·today.json 갱신 → 프로필 README의 shields.io 뱃지 2개가 읽음
+# 풀이 수(level*/ 아래 .sql 파일 수) + 오늘 푼 수를 세서 badge.json·today.json·sql.svg(ERD 카드) 갱신 → 프로필 README가 읽음
 name: solved-badge
 on:
   push:
@@ -28,9 +28,11 @@ jobs:
           echo "{\"schemaVersion\":1,\"label\":\"solvesql\",\"message\":\"$n\",\"color\":\"E38C00\"}" > badge.json
           echo "{\"schemaVersion\":1,\"label\":\"Today\",\"message\":\"$t\",\"color\":\"E38C00\"}" > today.json
           cat badge.json today.json
+      - name: Draw ERD card
+        run: python3 scripts/card.py
       - name: Commit if changed
         run: |
-          git add badge.json today.json
+          git add badge.json today.json sql.svg
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
