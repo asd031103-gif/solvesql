@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'sql.svg')
 TODAY = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
 
-O1, O2, O3, O4, O5, O6 = '#ffd8a8', '#ffb55c', '#e38c00', '#b86e00', '#7a4700', '#4a2b00'
+O1, O2, O3, O4, O5, O6 = '#ffd08a', '#ffab2e', '#ff8c00', '#e06a00', '#a84a00', '#5c2a00'  # 형광 주황
 LV = {1: O2, 2: O3, 3: O4, 4: O5, 5: O6}
 GRAY, DARK = '#8b949e', '#57606a'
 MONO = "ui-monospace,Consolas,monospace"

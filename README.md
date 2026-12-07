@@ -1,6 +1,6 @@
 # 🔶 solvesql 풀이 기록
 
-[![solvesql](https://img.shields.io/badge/solvesql-SQL_문제풀이-E38C00?style=flat&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxlbGxpcHNlIGN4PSIxMiIgY3k9IjUiIHJ4PSI4IiByeT0iMyIvPjxwYXRoIGQ9Ik00IDcuNXY0YzAgMS42NiAzLjU4IDMgOCAzczgtMS4zNCA4LTN2LTRjLTEuNyAxLjM1LTQuOCAyLTggMnMtNi4zLS42NS04LTJ6Ii8%2BPHBhdGggZD0iTTQgMTR2NC41YzAgMS42NiAzLjU4IDMgOCAzczgtMS4zNCA4LTNWMTRjLTEuNyAxLjM1LTQuOCAyLTggMnMtNi4zLS42NS04LTJ6Ii8%2BPC9zdmc%2BCg%3D%3D)](https://solvesql.com/)
+[![solvesql](https://img.shields.io/badge/solvesql-SQL_문제풀이-FF8C00?style=flat&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxlbGxpcHNlIGN4PSIxMiIgY3k9IjUiIHJ4PSI4IiByeT0iMyIvPjxwYXRoIGQ9Ik00IDcuNXY0YzAgMS42NiAzLjU4IDMgOCAzczgtMS4zNCA4LTN2LTRjLTEuNyAxLjM1LTQuOCAyLTggMnMtNi4zLS42NS04LTJ6Ii8%2BPHBhdGggZD0iTTQgMTR2NC41YzAgMS42NiAzLjU4IDMgOCAzczgtMS4zNCA4LTNWMTRjLTEuNyAxLjM1LTQuOCAyLTggMnMtNi4zLS42NS04LTJ6Ii8%2BPC9zdmc%2BCg%3D%3D)](https://solvesql.com/)
 ![auto commit](https://img.shields.io/badge/자동_커밋-ON-2da44e?style=flat)
 
 [solvesql](https://solvesql.com/)에서 푼 SQL 문제의 **내 풀이 쿼리**를 모아 둔 저장소입니다.

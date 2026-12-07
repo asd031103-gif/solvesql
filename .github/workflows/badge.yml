@@ -25,8 +25,8 @@ jobs:
           base=$(git rev-list -1 --before="${today}T00:00:00+09:00" HEAD)
           y=0; [ -n "$base" ] && y=$(count "$base")
           t=$((n - y))
-          echo "{\"schemaVersion\":1,\"label\":\"solvesql\",\"message\":\"$n\",\"color\":\"E38C00\"}" > badge.json
-          echo "{\"schemaVersion\":1,\"label\":\"Today\",\"message\":\"$t\",\"color\":\"E38C00\"}" > today.json
+          echo "{\"schemaVersion\":1,\"label\":\"solvesql\",\"message\":\"$n\",\"color\":\"FF8C00\"}" > badge.json
+          echo "{\"schemaVersion\":1,\"label\":\"Today\",\"message\":\"$t\",\"color\":\"FF8C00\"}" > today.json
           cat badge.json today.json
       - name: Draw ERD card
         run: python3 scripts/card.py
