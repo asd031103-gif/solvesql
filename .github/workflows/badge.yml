@@ -1,0 +1,42 @@
+# 풀이 수(level*/ 아래 .sql 파일 수) + 오늘 푼 수를 세서 badge.json·today.json 갱신 → 프로필 README의 shields.io 뱃지 2개가 읽음
+name: solved-badge
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 15 * * *'   # 한국 시간 자정 → "오늘 +N" 초기화
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: badge
+jobs:
+  badge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Count solved problems
+        run: |
+          count() { git -c core.quotePath=false ls-tree -r --name-only "$1" | grep -cE '^level[0-9]+/[^/]+\.sql$' || true; }
+          n=$(count HEAD)
+          today=$(TZ=Asia/Seoul date +%Y-%m-%d)
+          base=$(git rev-list -1 --before="${today}T00:00:00+09:00" HEAD)
+          y=0; [ -n "$base" ] && y=$(count "$base")
+          t=$((n - y))
+          echo "{\"schemaVersion\":1,\"label\":\"solvesql\",\"message\":\"$n\",\"color\":\"4B32C3\"}" > badge.json
+          echo "{\"schemaVersion\":1,\"label\":\"Today\",\"message\":\"$t\",\"color\":\"4B32C3\"}" > today.json
+          cat badge.json today.json
+      - name: Commit if changed
+        run: |
+          git add badge.json today.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "chore: update solved badge"
+          for i in 1 2 3; do
+            timeout 30 git push && exit 0
+            timeout 30 git pull --rebase -q || true
+          done
+          exit 1
