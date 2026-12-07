@@ -12,7 +12,7 @@ N1, N2, N3, N4 = '#ffb347', '#ff9a1f', '#ff7a00', '#e85d00'  # 형광 주황
 LV = {1: N1, 2: N2, 3: N3, 4: N4, 5: '#b84500'}
 GRN = '#2fe37a'
 GRAY, DARK = '#8b949e', '#57606a'
-MONO = "ui-monospace,Consolas,monospace"
+MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',monospace"  # 프로필 전체 공통 글꼴
 
 # ── 데이터 ──
 solved = []
@@ -29,7 +29,7 @@ while cur in days: streak += 1; cur -= dt.timedelta(days=1)
 today_n = sum(1 for _, d in solved if d == TODAY)
 
 # ── 그리기 (미니멀 라이트: 얇은 테두리, 곡선 관계선 위로 점이 흐름) ──
-SANS = "'Segoe UI','Malgun Gothic',-apple-system,sans-serif"
+SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif"
 def esc(s): return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 def t(x, y, s, col, w=400, sz=12, an='start', f=MONO): return f'<text x="{x}" y="{y}" fill="{col}" style="font:{w} {sz}px {f}" text-anchor="{an}">{esc(s)}</text>'
 def r(x, y, w, h, col, rx=0, ex=''): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{col}"{ex}/>'
